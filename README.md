@@ -24,6 +24,11 @@ See [radial-weight fusion](docs/RADIAL.md),
 [adjoint scheduling](docs/RADIAL_GRAPH.md) and the
 [whole-chain EQX comparison](docs/RADIAL_PERFORMANCE.md).
 
+This branch also provides an **untested Gaussian RBF table candidate**:
+`install_v3_rbf_table(model)` replaces only V3's fixed Gaussian basis with an
+FP32 table starting at 0.05 Angstrom. Radial MLP Parameters remain unchanged.
+See [RBF table configuration, derivatives and pending gates](docs/RBF_TABLE.md).
+
 The source project and Git repository are separate from the O(3) HP project and
 the paper. It has no dependency on EquivariantX, MACE-ICTC HP, CHORUS or the paper
 repository. Runtime import uses package-relative paths.

@@ -5,6 +5,11 @@ PyTorch reference. See [uvu API](UVU.md) for separate first/second channel count
 external row-specific weights, representation copies and gradient semantics.
 The APIs below retain their original v0.1.5 routing.
 
+The separate **untested** `GaussianRBFTable` and `install_v3_rbf_table` APIs
+are documented in [RBF_TABLE.md](RBF_TABLE.md). They change V3 radial basis
+evaluation, not the standalone tensor-product equation or existing release
+qualifications.
+
 `TensorProduct(channels, m_max, parity="full", normalization="component")`
 accepts two flat tensors of identical shape `(*batch, width)` and returns one
 flat tensor. `width` is available as `representation_dimension`. `parity` is

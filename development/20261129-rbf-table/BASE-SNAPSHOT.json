@@ -1,0 +1,31 @@
+{
+  "status": "IMPLEMENTED_UNTESTED",
+  "base_branch": "codex/angular-stability-v7",
+  "base_commit": "7233ab549c886aaada7f4fa4123ccea57d873ba3",
+  "numeric_base_before_authorship_correction": "13c9328e2c5e1a177e6b301078904be595d42e97",
+  "numeric_base_after_authorship_correction": "c61fd33",
+  "candidate_branch": "codex/rbf-radial-table-v8",
+  "replacement": "GaussianSmearing only; preserve all radial MLP Parameters",
+  "table": {
+    "lower_Angstrom": 0.05,
+    "upper": "original model.cutoff; current 6.0 Angstrom",
+    "intervals": 1024,
+    "arithmetic": "FP32",
+    "interpolation": "normalized quintic Hermite",
+    "coefficients_per_interval_and_basis": 6,
+    "default_64_basis_bytes": 1572864,
+    "in_range_CUDA": "Triton polynomial query",
+    "outside_CUDA": "per-edge analytic Gaussian formula"
+  },
+  "validation": {
+    "text_review": "performed",
+    "python_syntax_import_compile": "NOT_RUN",
+    "CPU_numerical": "NOT_RUN",
+    "GPU_compile_numerical": "NOT_RUN",
+    "full_VJP_mixed_second": "PENDING",
+    "original_V3_true_loss_training": "PENDING",
+    "speed_memory_capacity": "PENDING",
+    "job_submissions": 0
+  },
+  "push": "NOT_PUSHED"
+}
