@@ -115,7 +115,7 @@ class FrozenV3Plan(PeriodicPlan):
 
 @torch.inference_mode(False)
 @torch.no_grad()
-def prepare_v3_inference(model, data, *, lower=0.5, intervals=192,
+def prepare_v3_inference(model, data, *, lower=0.5, intervals=768,
                          cache_bytes=256*2**20, page_edges=32768, geometry_backend="auto"):
     """Prepare full V3 radial-network tables; rebuild after weight/topology changes."""
     return FrozenV3Plan(model, data, lower=lower, intervals=intervals, cache_bytes=cache_bytes,

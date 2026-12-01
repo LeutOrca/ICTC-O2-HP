@@ -18,8 +18,13 @@ inference_mode callers are supported by re-entering ordinary force evaluation.
 For every actual ordered species pair and each original radial network, the
 plan evaluates Gaussian features, both endpoint embeddings and the complete
 Linear/LayerNorm/SiLU network at uniform knots. Values, slopes and curvatures
-define six quintic coefficients per interval. Default lower=0.5, intervals=192
-and the original cutoff follow the HPX foundation-style table schedule.
+define six quintic coefficients per interval. The HPX foundation-style scheme
+is retained, with lower=0.5 and the original cutoff. The O2/V3 candidate grid
+is 768 intervals: the initial 192-interval complete-network test failed its
+unchanged value gate, with the error inside intervals and exact boundary/
+direct-fallback values. Grid density is separate from polynomial degree.
+This candidate resolution still requires full derivative/network validation;
+it is not a claim that 768 is a universally optimal grid.
 
 Geometry, fitting, coefficients and polynomial arithmetic use FP64. This O2
 variant retains FP64 coefficient storage as part of the authorized intermediate
