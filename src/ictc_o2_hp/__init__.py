@@ -5,11 +5,18 @@ __all__ = [
     "TensorProduct", "TupleTensorProduct", "ComponentMajorTensorProduct",
     "ReferenceTensorProduct", "UvuTensorProduct", "ReferenceUvuTensorProduct", "__version__",
     "RadialUvuTensorProduct",
+    "PeriodicGraph", "prepare_periodic",
 ]
 
 
 def __getattr__(name):
     # Importing the package/reference does not require the optional GPU runtime.
+    if name == "PeriodicGraph":
+        from .periodic_graph import PeriodicGraph
+        return PeriodicGraph
+    if name == "prepare_periodic":
+        from .periodic import prepare_periodic
+        return prepare_periodic
     if name == "ReferenceTensorProduct":
         from .reference import ReferenceTensorProduct
         return ReferenceTensorProduct
