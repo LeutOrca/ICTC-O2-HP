@@ -72,3 +72,11 @@ def frozen_values(radius, pair, table, lower, upper, intervals):
         from .radial_polynomial_triton import frozen_values as cuda_values
         return cuda_values(radius, pair, table, lower, upper, intervals)
     return reference_values(radius, pair, table, lower, upper, intervals)
+
+
+def live_values(radius, pair, table, lower, upper, intervals):
+    """Differentiable table/radius evaluation, including force-loss adjoints."""
+    if radius.is_cuda:
+        from .radial_polynomial_live import live_values as cuda_values
+        return cuda_values(radius, pair, table, lower, upper, intervals)
+    return reference_values(radius, pair, table, lower, upper, intervals)
