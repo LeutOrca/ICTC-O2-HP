@@ -68,7 +68,7 @@ class PeriodicPlan:
 
     def _forward_edge(self, radius, vector):
         rotation = self.model._init_edge_rot_mat(vector.double())
-        self.model.so3_rotation.set_wigner(rotation)
+        self.model.so3_rotation.set_wigner(rotation.float())
         envelope = (self.model.envelope_func(radius.double()).float()
                     if self.model.envelope_func is not None else None)
         basis = self.model.distance_expansion(radius.double())
