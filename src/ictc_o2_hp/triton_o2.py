@@ -1071,7 +1071,7 @@ def _torch_forward_flat(left, right, weight, metadata_id):
         elif layout == 2 and is_frequency:
             value = value.reshape(batch, multiplicity // channels, channels, dim)
             value = value.permute(0, 1, 3, 2)
-        restored.append(value.reshape(batch, -1))
+        restored.append(value.reshape(batch, multiplicity * dim))
     return torch.cat(restored, dim=-1)
 
 
