@@ -2,8 +2,40 @@
 import torch
 
 
+def radial_network_fp64(network, features):
+    """Evaluate the original radial parameters with HPX's AD-safe primitives.
+
+    Native LayerNorm's nested forward AD can disagree with reverse-over-reverse
+    derivatives. Expanding its exact normalization formula preserves the model
+    and supplies the correct curvature needed by quintic fitting.
+    """
+    value = features.double()
+    for layer in network:
+        if isinstance(layer, torch.nn.Linear):
+            bias = None if layer.bias is None else layer.bias.double()
+            value = torch.nn.functional.linear(value, layer.weight.double(), bias)
+        elif isinstance(layer, torch.nn.LayerNorm):
+            if tuple(layer.normalized_shape) != (value.shape[-1],):
+                raise TypeError("V3 radial LayerNorm must normalize its final feature axis")
+            centered = value-value.mean(-1, keepdim=True)
+            value = centered*torch.rsqrt(centered.square().mean(-1, keepdim=True)+layer.eps)
+            if layer.weight is not None:
+                value = value*layer.weight.double()
+            if layer.bias is not None:
+                value = value+layer.bias.double()
+        elif isinstance(layer, torch.nn.SiLU):
+            value = value*value.sigmoid()
+        else:
+            raise TypeError(f"Unsupported V3 radial layer: {type(layer).__name__}")
+    return value
+
+
 def fit_network(evaluate, *, lower, upper, intervals, device):
-    """Match each endpoint's value, slope and curvature in local [-1, 1]."""
+    """Match each endpoint's value, slope and curvature in local [-1, 1].
+
+    evaluate must use primitives with correct nested forward AD, as provided
+    by radial_network_fp64; the original network remains the reverse-AD oracle.
+    """
     radius = torch.linspace(lower, upper, intervals + 1, dtype=torch.float64, device=device)
     value, slope = torch.func.jvp(evaluate, (radius,), (torch.ones_like(radius),))
 

@@ -20,9 +20,14 @@ plan evaluates Gaussian features, both endpoint embeddings and the complete
 Linear/LayerNorm/SiLU network at uniform knots. Values, slopes and curvatures
 define six quintic coefficients per interval. The HPX foundation-style scheme
 is retained, with lower=0.5 and the original cutoff. The O2/V3 candidate grid
-is 768 intervals: the initial 192-interval complete-network test failed its
-unchanged value gate, with the error inside intervals and exact boundary/
-direct-fallback values. Grid density is separate from polynomial degree.
+is 768 intervals. Both the initial 192-interval candidate and its 768-interval
+successor failed the unchanged value gate. Diagnosis found incorrect curvature
+from nested forward AD through native LayerNorm; this is not evidence that
+192 intervals are inherently insufficient. Following HPX's _table_modules,
+fitting now expands LayerNorm as centered mean/variance/rsqrt and SiLU as
+x*sigmoid(x), using every original parameter and epsilon. Its curvature is
+checked against independent reverse-over-reverse AD through the native model.
+Grid density is separate from polynomial degree.
 This candidate resolution still requires full derivative/network validation;
 it is not a claim that 768 is a universally optimal grid.
 

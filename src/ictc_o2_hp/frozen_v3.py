@@ -4,7 +4,7 @@ import math
 import torch
 
 from .periodic import PeriodicPlan
-from .radial_polynomial import fit_network, frozen_values
+from .radial_polynomial import fit_network, frozen_values, radial_network_fp64
 
 
 class FrozenV3Plan(PeriodicPlan):
@@ -38,10 +38,6 @@ class FrozenV3Plan(PeriodicPlan):
                         continue
                     pieces = []
                     for pair in self._pairs:
-                        parameters = {key: value.double() for key, value in module.net.named_parameters()}
-                        parameters.update({key: value.double() if value.is_floating_point() else value
-                                           for key, value in module.net.named_buffers()})
-
                         def evaluate(radius):
                             features = model.distance_expansion(radius)
                             if parent.use_atom_edge_embedding:
@@ -49,7 +45,7 @@ class FrozenV3Plan(PeriodicPlan):
                                 right = torch.full((len(radius),), pair[1], dtype=torch.long, device=radius.device)
                                 features = torch.cat((features, parent.source_embedding(left).double(),
                                                       parent.target_embedding(right).double()), 1)
-                            return torch.func.functional_call(module.net, parameters, (features,), strict=True)
+                            return radial_network_fp64(module.net, features)
 
                         pieces.append(fit_network(evaluate, lower=lower, upper=cutoff,
                                                   intervals=intervals, device=species.device))
