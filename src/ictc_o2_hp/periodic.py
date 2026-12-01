@@ -74,18 +74,24 @@ class PeriodicPlan:
         basis = self.model.distance_expansion(radius.double())
         return basis, envelope
 
-    def _radial(self, module, inputs):
+    def _radial_values(self, module, inputs):
         parameters = {name: value.double() for name, value in module.net.named_parameters()}
         parameters.update({name: value.double() if value.is_floating_point() else value
                            for name, value in module.net.named_buffers()})
         pages = inputs.split(self.page_edges, dim=0) if len(inputs) else (inputs,)
-        outputs = torch.cat([torch.func.functional_call(module.net, parameters, (page.double(),), strict=True)
-                             for page in pages], dim=0).float()
+        return torch.cat([torch.func.functional_call(module.net, parameters, (page.double(),), strict=True)
+                          for page in pages], dim=0).float()
+
+    @staticmethod
+    def _expand_radial(module, outputs):
         if module.use_expand:
             components = module.lmax + 1 if module.use_rad_l_parametrization else module.num_m_components
-            outputs = outputs.reshape(len(inputs), components, module.net[-1].out_features // components)
+            outputs = outputs.reshape(len(outputs), components, module.net[-1].out_features // components)
             outputs = outputs.index_select(1, module.expand_index)
         return outputs
+
+    def _radial(self, module, inputs):
+        return self._expand_radial(module, self._radial_values(module, inputs))
 
     def __call__(self, data, **kwargs):
         self._validate(data)

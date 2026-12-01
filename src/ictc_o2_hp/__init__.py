@@ -6,6 +6,7 @@ __all__ = [
     "ReferenceTensorProduct", "UvuTensorProduct", "ReferenceUvuTensorProduct", "__version__",
     "RadialUvuTensorProduct",
     "PeriodicGraph", "prepare_periodic",
+    "prepare_v3_inference",
 ]
 
 
@@ -17,6 +18,9 @@ def __getattr__(name):
     if name == "prepare_periodic":
         from .periodic import prepare_periodic
         return prepare_periodic
+    if name == "prepare_v3_inference":
+        from .frozen_v3 import prepare_v3_inference
+        return prepare_v3_inference
     if name == "ReferenceTensorProduct":
         from .reference import ReferenceTensorProduct
         return ReferenceTensorProduct
