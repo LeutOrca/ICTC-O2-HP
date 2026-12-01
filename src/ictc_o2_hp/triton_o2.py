@@ -58,6 +58,12 @@ if _LOW_ORDER_FORWARD_BLOCK not in (64, 128, 256, 512):
 _BACKWARD_INPUT_FUSED_MODE = os.environ.get("O2_BACKWARD_INPUT_FUSED", "auto")
 if _BACKWARD_INPUT_FUSED_MODE not in ("auto", "0", "1"):
     raise ValueError("O2_BACKWARD_INPUT_FUSED must be auto, 0, or 1")
+_FORCE_ADJOINT_POLICY = os.environ.get("O2_FORCE_ADJOINT_POLICY", "auto")
+if _FORCE_ADJOINT_POLICY not in ("auto", "legacy"):
+    raise ValueError("O2_FORCE_ADJOINT_POLICY must be auto or legacy")
+_FORCE_ADJOINT_BLOCK = int(os.environ.get("O2_FORCE_ADJOINT_BLOCK", "0"))
+if _FORCE_ADJOINT_BLOCK not in (0, 64, 128, 256):
+    raise ValueError("O2_FORCE_ADJOINT_BLOCK must be 0, 64, 128, or 256")
 
 
 def _use_backward_input_fused(keys: tuple, full: bool) -> bool:
@@ -455,6 +461,7 @@ def _backward_input_path(
     WIDTH: tl.constexpr, C: tl.constexpr,
     KEYS: tl.constexpr, PATHS: tl.constexpr,
     IN_KEY: tl.constexpr, P: tl.constexpr, FULL: tl.constexpr,
+    NEED_LEFT: tl.constexpr = True, NEED_RIGHT: tl.constexpr = True,
 ):
     key1: tl.constexpr = PATHS.value[IN_KEY][P][0]
     key2: tl.constexpr = PATHS.value[IN_KEY][P][1]
@@ -470,14 +477,16 @@ def _backward_input_path(
     for copy in tl.static_range(copies):
         out_channel = channel + copy * C
         active = mask & (out_channel < output_mul)
-        a0, a1 = _read_canonical(
-            left, edge, out_channel % KEYS.value[key1][1], active,
-            key1, WIDTH, C, KEYS, FULL,
-        )
-        b0, b1 = _read_canonical(
-            right, edge, out_channel % KEYS.value[key2][1], active,
-            key2, WIDTH, C, KEYS, FULL,
-        )
+        if NEED_RIGHT and key2 == IN_KEY:
+            a0, a1 = _read_canonical(
+                left, edge, out_channel % KEYS.value[key1][1], active,
+                key1, WIDTH, C, KEYS, FULL,
+            )
+        if NEED_LEFT and key1 == IN_KEY:
+            b0, b1 = _read_canonical(
+                right, edge, out_channel % KEYS.value[key2][1], active,
+                key2, WIDTH, C, KEYS, FULL,
+            )
         g0, g1 = _read_canonical(
             grad_output, edge, out_channel, active,
             key3, WIDTH, C, KEYS, FULL,
@@ -490,11 +499,11 @@ def _backward_input_path(
             coefficient = PATHS.value[IN_KEY][P][4][t][3]
             g = tl.where(k == 0, g0, g1)
             common = coefficient * w * g
-            if key1 == IN_KEY:
+            if NEED_LEFT and key1 == IN_KEY:
                 bj = tl.where(j == 0, b0, b1)
                 dl0 = dl0 + tl.where(i == 0, common * bj, 0.0)
                 dl1 = dl1 + tl.where(i == 1, common * bj, 0.0)
-            if key2 == IN_KEY:
+            if NEED_RIGHT and key2 == IN_KEY:
                 ai = tl.where(i == 0, a0, a1)
                 dr0 = dr0 + tl.where(j == 0, common * ai, 0.0)
                 dr1 = dr1 + tl.where(j == 1, common * ai, 0.0)
@@ -507,6 +516,7 @@ def _backward_input_key(
     E: tl.constexpr, WIDTH: tl.constexpr, C: tl.constexpr,
     KEYS: tl.constexpr, PATHS: tl.constexpr,
     IN_KEY: tl.constexpr, FULL: tl.constexpr, BLOCK: tl.constexpr,
+    NEED_LEFT: tl.constexpr = True, NEED_RIGHT: tl.constexpr = True,
 ):
     offsets = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)
     input_mul: tl.constexpr = KEYS.value[IN_KEY][1]
@@ -520,20 +530,22 @@ def _backward_input_key(
     for p in tl.static_range(len(PATHS.value[IN_KEY])):
         path_dl0, path_dl1, path_dr0, path_dr1 = _backward_input_path(
             left, right, weight, grad_output, edge, channel, mask,
-            WIDTH, C, KEYS, PATHS, IN_KEY, p, FULL,
+            WIDTH, C, KEYS, PATHS, IN_KEY, p, FULL, NEED_LEFT, NEED_RIGHT,
         )
         dl0 = dl0 + path_dl0
         dl1 = dl1 + path_dl1
         dr0 = dr0 + path_dr0
         dr1 = dr1 + path_dr1
-    _write_raw(
-        grad_left, edge, channel, dl0, dl1, mask,
-        IN_KEY, WIDTH, C, KEYS, FULL,
-    )
-    _write_raw(
-        grad_right, edge, channel, dr0, dr1, mask,
-        IN_KEY, WIDTH, C, KEYS, FULL,
-    )
+    if NEED_LEFT:
+        _write_raw(
+            grad_left, edge, channel, dl0, dl1, mask,
+            IN_KEY, WIDTH, C, KEYS, FULL,
+        )
+    if NEED_RIGHT:
+        _write_raw(
+            grad_right, edge, channel, dr0, dr1, mask,
+            IN_KEY, WIDTH, C, KEYS, FULL,
+        )
 
 
 @triton.jit
@@ -542,13 +554,14 @@ def _backward_input_all(
     E: tl.constexpr, WIDTH: tl.constexpr, C: tl.constexpr,
     KEYS: tl.constexpr, PATHS: tl.constexpr,
     FULL: tl.constexpr, BLOCK: tl.constexpr,
+    NEED_LEFT: tl.constexpr = True, NEED_RIGHT: tl.constexpr = True,
 ):
     input_key = tl.program_id(1)
     for key in tl.static_range(len(KEYS.value)):
         if input_key == key:
             _backward_input_key(
                 left, right, weight, grad_output, grad_left, grad_right,
-                E, WIDTH, C, KEYS, PATHS, key, FULL, BLOCK,
+                E, WIDTH, C, KEYS, PATHS, key, FULL, BLOCK, NEED_LEFT, NEED_RIGHT,
             )
 
 
@@ -558,13 +571,14 @@ def _backward_input_all_fused(
     E: tl.constexpr, WIDTH: tl.constexpr, C: tl.constexpr,
     KEYS: tl.constexpr, PATHS: tl.constexpr,
     FULL: tl.constexpr, BLOCK: tl.constexpr,
+    NEED_LEFT: tl.constexpr = True, NEED_RIGHT: tl.constexpr = True,
 ):
     # Use the identical per-key adjoint, allowing shared loads to be reused.
     # Each key retains its own multiplicity/mask, including scalar blocks.
     for key in tl.static_range(len(KEYS.value)):
         _backward_input_key(
             left, right, weight, grad_output, grad_left, grad_right,
-            E, WIDTH, C, KEYS, PATHS, key, FULL, BLOCK,
+            E, WIDTH, C, KEYS, PATHS, key, FULL, BLOCK, NEED_LEFT, NEED_RIGHT,
         )
 
 
@@ -875,8 +889,7 @@ def _o2_forward_op(
     return output
 
 
-@torch.library.triton_op(_OP_NAMESPACE + "::o2_backward", mutates_args={})
-def _o2_backward_op(
+def _o2_backward_impl(
     left: torch.Tensor,
     right: torch.Tensor,
     weight: torch.Tensor,
@@ -884,14 +897,18 @@ def _o2_backward_op(
     path_info: torch.Tensor,
     path_coefficients: torch.Tensor,
     metadata_id: int,
+    roles: int = 7,
+    input_block: int = _BLOCK,
 ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
     keys, paths, channels, full = _METADATA[metadata_id]
     edge_count, width = left.shape
     if edge_count == 0:
-        return torch.empty_like(left), torch.empty_like(right), torch.zeros_like(weight)
+        return (torch.empty_like(left) if roles & 1 else left.new_empty(0),
+                torch.empty_like(right) if roles & 2 else right.new_empty(0),
+                torch.zeros_like(weight) if roles & 4 else weight.new_empty(0))
     grad_output = grad_output.contiguous()
-    grad_left = torch.empty_like(left)
-    grad_right = torch.empty_like(right)
+    grad_left = torch.empty_like(left) if roles & 1 else left.new_empty(0)
+    grad_right = torch.empty_like(right) if roles & 2 else right.new_empty(0)
     paths_by_input = tuple(
         tuple(
             path for path in paths if path[0] == input_key or path[1] == input_key
@@ -899,16 +916,20 @@ def _o2_backward_op(
         for input_key in range(len(keys))
     )
     max_multiplicity = max(key[1] for key in keys)
-    if _use_backward_input_fused(keys, full):
+    if roles & 3 and _use_backward_input_fused(keys, full):
         torch.library.wrap_triton(_backward_input_all_fused)[
-            (triton.cdiv(edge_count * max_multiplicity, _BLOCK),)
+            (triton.cdiv(edge_count * max_multiplicity, input_block),)
         ](left, right, weight, grad_output, grad_left, grad_right,
-          edge_count, width, channels, keys, paths_by_input, full, _BLOCK)
-    else:
+          edge_count, width, channels, keys, paths_by_input, full, input_block,
+          bool(roles & 1), bool(roles & 2))
+    elif roles & 3:
         torch.library.wrap_triton(_backward_input_all)[
-            (triton.cdiv(edge_count * max_multiplicity, _BLOCK), len(keys))
+            (triton.cdiv(edge_count * max_multiplicity, input_block), len(keys))
         ](left, right, weight, grad_output, grad_left, grad_right,
-          edge_count, width, channels, keys, paths_by_input, full, _BLOCK)
+          edge_count, width, channels, keys, paths_by_input, full, input_block,
+          bool(roles & 1), bool(roles & 2))
+    if not roles & 4:
+        return grad_left, grad_right, weight.new_empty(0)
     grad_weight = torch.empty_like(weight)
     weight_tile = (_RUNTIME_EDGE_TILE if _WEIGHT_SCHEDULE in ("runtime", "grouped")
                    else _weight_tile_for(keys, full))
@@ -964,6 +985,28 @@ def _o2_backward_op(
             full, triton.next_power_of_2(edge_count), num_warps=8,
         )
     return grad_left, grad_right, grad_weight
+
+
+@torch.library.triton_op(_OP_NAMESPACE + "::o2_backward", mutates_args={})
+def _o2_backward_op(
+    left: torch.Tensor, right: torch.Tensor, weight: torch.Tensor,
+    grad_output: torch.Tensor, path_info: torch.Tensor,
+    path_coefficients: torch.Tensor, metadata_id: int,
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    return _o2_backward_impl(left, right, weight, grad_output,
+                             path_info, path_coefficients, metadata_id)
+
+
+@torch.library.triton_op(_OP_NAMESPACE + "::o2_backward_roles", mutates_args={})
+def _o2_backward_roles_op(
+    left: torch.Tensor, right: torch.Tensor, weight: torch.Tensor,
+    grad_output: torch.Tensor, path_info: torch.Tensor,
+    path_coefficients: torch.Tensor, metadata_id: int, roles: int, input_block: int,
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    # Unrequested outputs are empty internal placeholders, discarded by the
+    # public autograd rule. Active parameters and the full VJP are unchanged.
+    return _o2_backward_impl(left, right, weight, grad_output,
+                             path_info, path_coefficients, metadata_id, roles, input_block)
 
 
 def _torch_forward_flat(left, right, weight, metadata_id):
@@ -1069,6 +1112,20 @@ _o2_backward_op.register_autograd(
 )
 
 
+def _o2_roles_setup_context(ctx, inputs, output):
+    _o2_backward_setup_context(ctx, inputs[:7], output)
+    ctx.set_materialize_grads(False)
+
+
+def _o2_roles_double_backward(ctx, dd_left, dd_right, dd_weight):
+    return (*_o2_double_backward(ctx, dd_left, dd_right, dd_weight), None, None)
+
+
+_o2_backward_roles_op.register_autograd(
+    _o2_roles_double_backward, setup_context=_o2_roles_setup_context,
+)
+
+
 def _o2_setup_context(ctx, inputs, output):
     left, right, weight, path_info, path_coefficients, metadata_id = inputs
     ctx.save_for_backward(left, right, weight, path_info, path_coefficients)
@@ -1077,14 +1134,21 @@ def _o2_setup_context(ctx, inputs, output):
 
 def _o2_autograd_backward(ctx, grad_output):
     left, right, weight, path_info, path_coefficients = ctx.saved_tensors
-    return (
-        *_o2_backward_op(
+    needed = ctx.needs_input_grad[:3]
+    roles = sum((1 << index) for index, need in enumerate(needed) if need)
+    if _FORCE_ADJOINT_POLICY == "legacy" or roles == 7:
+        gradients = _o2_backward_op(
             left, right, weight, grad_output,
-            path_info, path_coefficients,
-            ctx.metadata_id,
-        ),
-        None, None, None,
-    )
+            path_info, path_coefficients, ctx.metadata_id,
+        )
+    else:
+        gradients = _o2_backward_roles_op(
+            left, right, weight, grad_output,
+            path_info, path_coefficients, ctx.metadata_id, roles,
+            _FORCE_ADJOINT_BLOCK or _BLOCK,
+        )
+    return (*(gradient if need else None for gradient, need in zip(gradients, needed)),
+            None, None, None)
 
 
 _o2_forward_op.register_autograd(
