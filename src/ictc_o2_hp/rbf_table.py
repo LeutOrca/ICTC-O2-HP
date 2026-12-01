@@ -71,13 +71,13 @@ class _Evaluate(torch.autograd.Function):
     def forward(ctx, dist, table, offset, coeff, lower, upper, step, order):
         from .rbf_table_triton import evaluate
         ctx.save_for_backward(dist, table, offset)
-        ctx.metadata = coeff, lower, upper, step, order
+        ctx._rbf_meta = coeff, lower, upper, step, order
         return evaluate(dist, table, offset, coeff, lower, upper, step, order)
 
     @staticmethod
     def backward(ctx, grad_output):
         dist, table, offset = ctx.saved_tensors
-        coeff, lower, upper, step, order = ctx.metadata
+        coeff, lower, upper, step, order = ctx._rbf_meta
         gradient = _Contract.apply(dist, grad_output, table, offset,
                                    coeff, lower, upper, step, order + 1)
         return gradient, None, None, None, None, None, None, None
@@ -90,13 +90,13 @@ class _Contract(torch.autograd.Function):
         # cotangent is an input, rather than a detached intermediate: its
         # derivative carries force-loss gradients back into the original MLP.
         ctx.save_for_backward(dist, cotangent, table, offset)
-        ctx.metadata = coeff, lower, upper, step, order
+        ctx._rbf_meta = coeff, lower, upper, step, order
         return contract(dist, cotangent, table, offset, coeff, lower, upper, step, order)
 
     @staticmethod
     def backward(ctx, direction):
         dist, cotangent, table, offset = ctx.saved_tensors
-        coeff, lower, upper, step, order = ctx.metadata
+        coeff, lower, upper, step, order = ctx._rbf_meta
         grad_dist = _Contract.apply(dist, cotangent * direction[:, None], table, offset,
                                     coeff, lower, upper, step, order + 1)
         grad_cotangent = direction[:, None] * _Evaluate.apply(
