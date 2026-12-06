@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "campaign": "integer-o2-time-reversal-amd-r1",
+  "authorization_date": "2026-12-06",
+  "partition": "CPU-AMD",
+  "environment": "o2h",
+  "gpu_allowed": false,
+  "interface": "flat real uuu with four independent time-sector products",
+  "space_layouts": [
+    "canonical",
+    "full"
+  ],
+  "source_manifest": "provenance/operator/SOURCE.json",
+  "frozen_operator_head": "e4763c76bf183499357e40cb39cc0934bb98779b",
+  "frozen_operator_head_kind": "parent experiment snapshot, not the official library Git HEAD",
+  "official_library_main": "96815838f470652dce3d0e9d5cf7fe2978e949ca",
+  "personal_library_main": "296e61f1c13b8ad5ff525cbe3d0bd63d4d6adaca",
+  "official_main_runtime_files_byte_matched": 14,
+  "candidate_execution": "main-based ictc_o2_hp public API; balanced FP32 CPU weight reduction",
+  "reference_execution": "independent dense CG contraction with explicit tau selection",
+  "reference_weight_vjp_accumulation": "FP32 reference local arithmetic in blocks of 128 rows; FP64 aggregation of shared-weight gradient partials, following the original preprint streamed-reference policy with a smaller local block; full FP64 reference separate",
+  "reference_row_block_size": 128,
+  "time_reversal_square": 1,
+  "time_parities": [
+    1,
+    -1
+  ],
+  "ordered_couplings": [
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      -1,
+      -1
+    ],
+    [
+      -1,
+      1,
+      -1
+    ],
+    [
+      -1,
+      -1,
+      1
+    ]
+  ],
+  "seeds": [
+    20261003,
+    20261004,
+    20261206
+  ],
+  "input_standard_deviation": 0.3,
+  "target_standard_deviation": 0.2,
+  "cotangent_standard_deviation": 1.0,
+  "fp32_atol": 1e-05,
+  "fp32_rtol": 0.0001,
+  "fp64_diagnostic_atol": 1e-10,
+  "fp64_diagnostic_rtol": 1e-10,
+  "tf32": false,
+  "amp": false,
+  "all_parameters_trainable": true,
+  "cpu_row_chunk_size": 128,
+  "cpu_reduction_precision": "FP32 local products and partial gradients, explicit binary-tree FP32 accumulation; no FP64 candidate arithmetic",
+  "qualification_small": {
+    "orders": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      1,
+      3
+    ],
+    "edges": 17
+  },
+  "qualification_medium": {
+    "orders": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      32,
+      128
+    ],
+    "edges": 257
+  },
+  "qualification_large": {
+    "orders": [
+      1,
+      6
+    ],
+    "channels": [
+      32,
+      128
+    ],
+    "edges": 8192
+  },
+  "adamw": {
+    "steps": 3,
+    "lr": 0.001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.01,
+    "foreach": false
+  },
+  "training_scope": "all small and medium cases, three seeds, canonical/full; large cases forward/VJP only",
+  "required_checks": [
+    "generators",
+    "spatial_and_time_equivariance",
+    "four_ordered_couplings",
+    "mixed_sectors",
+    "forward_fp32_and_fp64_reference",
+    "both_input_vjps",
+    "all_active_parameter_vjps",
+    "none_pattern",
+    "vjp_time_covariance",
+    "continuous_three_step_adamw",
+    "negative_controls",
+    "zero_and_single_edge",
+    "checkpoint_roundtrip"
+  ],
+  "paper_update_gate": "all requested CPU qualification checks pass with zero failures, errors or skips",
+  "not_qualified_by_this_campaign": [
+    "GPU or Triton execution",
+    "performance",
+    "higher derivatives",
+    "half-integer spinors",
+    "SOC Hamiltonian",
+    "full networks",
+    "tuple/component-major/uvu public interfaces"
+  ],
+  "public_api_version": "0.1.6.dev1"
+}

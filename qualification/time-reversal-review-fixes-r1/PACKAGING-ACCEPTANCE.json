@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "job_id": "128087",
+  "wheel": "/public/home/sps-xia/bjxiao/o2-hamiltonian/runs/o2-time-reversal-main-review-fixes-20261206-r1/dist/ictc_o2_hp-0.1.6.dev1-py3-none-any.whl",
+  "sdist": "/public/home/sps-xia/bjxiao/o2-hamiltonian/runs/o2-time-reversal-main-review-fixes-20261206-r1/dist/ictc_o2_hp-0.1.6.dev1.tar.gz",
+  "runtime_files_match_qualified_snapshot": 16,
+  "wheel_tests_passed": 20,
+  "wheel_failures_errors_skips": 0,
+  "original_vjp_reproducer_fixed": true,
+  "sdist_tests_config_docs_present": true,
+  "package_source_guard": "PASS",
+  "shared_environment_modified": false,
+  "cuda_initialized": false,
+  "gpu_used": false,
+  "gpu_hold": true
+}

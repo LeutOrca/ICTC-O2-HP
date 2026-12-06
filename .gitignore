@@ -35,3 +35,9 @@ test_*.py
 AGENTS.md
 *.git.bundle
 source_snapshot.tar
+
+# Keep the new integer time-reversal qualification, without other local tests.
+!/tests/
+/tests/*
+!/tests/test_time_reversal.py
+!/tests/test_time_reversal_api.py

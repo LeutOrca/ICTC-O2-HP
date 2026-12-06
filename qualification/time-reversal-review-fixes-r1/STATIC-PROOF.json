@@ -1,0 +1,8 @@
+{
+  "backward_AST_unchanged": true,
+  "forward_body_AST_unchanged": true,
+  "original_numerical_test_definitions_AST_unchanged": true,
+  "original_contract_bytes_unchanged": true,
+  "previous_source_seal": "8c11f8a1f72b7b812da5de3e49ffb0930a3bea9b8d06e6fda7e30285c51b0d8a",
+  "source_seal": "7b3a8a57a2fee810d33ce137b9fff4e0ad91541a422c9c63c3611edc9d130677"
+}

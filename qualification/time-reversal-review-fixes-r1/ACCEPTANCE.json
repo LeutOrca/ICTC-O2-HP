@@ -1,0 +1,211 @@
+{
+  "status": "PASS",
+  "job_id": "127996",
+  "source_seal": "7b3a8a57a2fee810d33ce137b9fff4e0ad91541a422c9c63c3611edc9d130677",
+  "original_issues_reproduced": true,
+  "portable_tests_passed": 20,
+  "func_first_order_regressions_passed": 8,
+  "portable_expected_campaign_skips": 1,
+  "formal_tests_passed": 354,
+  "formal_numerical_checks": 35044,
+  "formal_failures_errors_skips": 0,
+  "source_guard": "PASS",
+  "gpu_used": false,
+  "gpu_hold": true,
+  "elapsed_seconds": 1720.9226742414758,
+  "qualified_scope": "CPU integer real flat uuu canonical/full; first-order torch.func grad/vjp at 128/129 rows",
+  "stages": [
+    {
+      "stage": "before-collection",
+      "returncode": 2,
+      "expected_returncode": 2,
+      "elapsed_seconds": 0.5725952880457044
+    },
+    {
+      "stage": "before-func",
+      "returncode": 0,
+      "expected_returncode": 0,
+      "elapsed_seconds": 1.9291396019980311
+    },
+    {
+      "stage": "portable-collection",
+      "returncode": 0,
+      "expected_returncode": 0,
+      "elapsed_seconds": 1.7514019683003426
+    },
+    {
+      "stage": "portable-tests",
+      "returncode": 0,
+      "expected_returncode": 0,
+      "elapsed_seconds": 3.895701586268842
+    },
+    {
+      "stage": "qualification",
+      "returncode": 0,
+      "expected_returncode": 0,
+      "elapsed_seconds": 1712.7449303781614
+    }
+  ],
+  "qualification_summary": {
+    "schema_version": 1,
+    "status": "PASS",
+    "stage": "qualification",
+    "source_seal": "7b3a8a57a2fee810d33ce137b9fff4e0ad91541a422c9c63c3611edc9d130677",
+    "pytest_exit_code": 0,
+    "tests_total": 354,
+    "tests_passed": 354,
+    "failed_or_skipped": [],
+    "numerical_checks": 35044,
+    "numerical_failures": 0,
+    "groups": {
+      "forward": {
+        "checks": 720,
+        "max_abs": 2.2351741790771484e-08,
+        "max_relative_l2": 1.0730233920759024e-07,
+        "failures": 0
+      },
+      "vjp": {
+        "checks": 2880,
+        "max_abs": 1.3671485916688653e-05,
+        "max_relative_l2": 0.0004634742646831101,
+        "failures": 0
+      },
+      "reference32_vs64": {
+        "checks": 1440,
+        "max_abs": 1.3110829726770135e-05,
+        "max_relative_l2": 0.0004634742646831101,
+        "failures": 0
+      },
+      "equivariance": {
+        "checks": 1080,
+        "max_abs": 2.9802322387695312e-08,
+        "max_relative_l2": 1.6999039777779966e-07,
+        "failures": 0
+      },
+      "time": {
+        "checks": 1800,
+        "max_abs": 0.0,
+        "max_relative_l2": 0.0,
+        "failures": 0
+      },
+      "adam": {
+        "checks": 25272,
+        "max_abs": 5.364418029785156e-07,
+        "max_relative_l2": 1.3165209799625778e-06,
+        "failures": 0
+      },
+      "cg": {
+        "checks": 1736,
+        "max_abs": 0.0,
+        "max_relative_l2": 0.0,
+        "failures": 0
+      },
+      "generator": {
+        "checks": 56,
+        "max_abs": 0.0,
+        "max_relative_l2": 0.0,
+        "failures": 0
+      },
+      "coupling": {
+        "checks": 16,
+        "max_abs": 0.0,
+        "max_relative_l2": 0.0,
+        "failures": 0
+      },
+      "checkpoint": {
+        "checks": 4,
+        "max_abs": 0.0,
+        "max_relative_l2": 0.0,
+        "failures": 0
+      },
+      "edge-boundary": {
+        "checks": 32,
+        "max_abs": 4.190951585769653e-09,
+        "max_relative_l2": 9.992168832797014e-08,
+        "failures": 0
+      },
+      "square": {
+        "checks": 4,
+        "max_abs": 0.0,
+        "max_relative_l2": 0.0,
+        "failures": 0
+      },
+      "norm": {
+        "checks": 4,
+        "max_abs": 0.0,
+        "max_relative_l2": 0.0,
+        "failures": 0
+      }
+    },
+    "cuda_initialized_after": false,
+    "elapsed_seconds": 1708.8006694270298,
+    "qualification_scope": "CPU integer real flat adapter; GPU/Triton, higher derivatives and full networks are untested"
+  },
+  "current_runtime_matches_qualified_snapshot": true,
+  "runtime_files": [
+    {
+      "path": "src/ictc_o2_hp/__init__.py",
+      "sha256": "839e90da6f1db028e479cc178e99566a774bec6f95a8824990f7606e543d4cb3"
+    },
+    {
+      "path": "src/ictc_o2_hp/api.py",
+      "sha256": "d87ae0f2c5bda30286277ec1beb139ff834fa8eb7e7f8592b44582d3837da002"
+    },
+    {
+      "path": "src/ictc_o2_hp/fast_o2.py",
+      "sha256": "978c334379575fdd64a318c4b037dbf977b78678c667ab28d4f000cbf3f8ab31"
+    },
+    {
+      "path": "src/ictc_o2_hp/native_o2.py",
+      "sha256": "127b963665494e8ef575abe0d628efc33796c29e327f6b2ab36db28f4b93535c"
+    },
+    {
+      "path": "src/ictc_o2_hp/o2_math.py",
+      "sha256": "8245c7ec426280d3ddf7039014f85b2d9a686147294677b0b6174737b5431dd2"
+    },
+    {
+      "path": "src/ictc_o2_hp/o2_time_reversal_cpu.py",
+      "sha256": "9fc1da400cc9cb7f33d82959e7eb14ca204e03b45a15ee73bef56cd77d2a1bfc"
+    },
+    {
+      "path": "src/ictc_o2_hp/radial_streamed.py",
+      "sha256": "d1e98d9fb653fd35effa9241d3698b7ef62aaa0955204e915405845fab197778"
+    },
+    {
+      "path": "src/ictc_o2_hp/radial_uvu.py",
+      "sha256": "fc399b66c1c2823790b502d7f4ae17ab88d7c92362d1e0d3e73b60560d23b77b"
+    },
+    {
+      "path": "src/ictc_o2_hp/reference.py",
+      "sha256": "48adf9e974036fd7c0fcf19f5658bae0bfc40f55a97ad51ab267e5e6f9db99f7"
+    },
+    {
+      "path": "src/ictc_o2_hp/runtime_weight.py",
+      "sha256": "27264226eedf441a61ebfed8e669d7254f6f083a12ee3e443eaa6382552a1409"
+    },
+    {
+      "path": "src/ictc_o2_hp/time_reversal.py",
+      "sha256": "9a43e23865faf1362538349ef220bd48ea66a27e23685739e8b1d1f7a747e4e0"
+    },
+    {
+      "path": "src/ictc_o2_hp/triton_o2.py",
+      "sha256": "faf3f946005caf2354c67672835e2860bfafc0264ae1bdb70abce2fcb7266435"
+    },
+    {
+      "path": "src/ictc_o2_hp/uvu_fused.py",
+      "sha256": "124d1bf5b2aa31d41e3a5cd02e4e7e2317980424fefd7419ab2513b270f16cb8"
+    },
+    {
+      "path": "src/ictc_o2_hp/uvu_o2.py",
+      "sha256": "ae7d36d64a0a5c3d750889e09e9e07be7f9d78002a905c373bccf9387517a9be"
+    },
+    {
+      "path": "src/ictc_o2_hp/uvu_single.py",
+      "sha256": "fb4ba729ff7dd4a67e50d4e7f482ab59b45841773ed538108da1a55ba9091165"
+    },
+    {
+      "path": "src/ictc_o2_hp/uvu_triton.py",
+      "sha256": "17d35ecf415c32dfe0b031fef323771636aec22e3b95efbe200226950b2704d9"
+    }
+  ]
+}

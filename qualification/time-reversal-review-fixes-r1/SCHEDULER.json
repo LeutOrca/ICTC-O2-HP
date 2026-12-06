@@ -1,0 +1,11 @@
+{
+  "job_id": "127996",
+  "partition": "CPU-AMD",
+  "cpus": 8,
+  "memory_gib": 64,
+  "time_limit": "02:00:00",
+  "gpus_requested": 0,
+  "gpu_hold": true,
+  "dependencies": [],
+  "submission_stdout": "127996\n"
+}

@@ -7,3 +7,8 @@ prune tests
 prune benchmarks
 exclude AGENTS.md .gitignore
 global-exclude *.py[cod] .DS_Store
+
+include TIME_REVERSAL.md TIME_REVERSAL_SOURCE.json
+include configs/o2_time_reversal_amd_r1.json
+include tests/test_time_reversal.py tests/test_time_reversal_api.py
+recursive-include qualification/time-reversal-review-fixes-r1 *.json *.txt

@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "source_seal": "8c11f8a1f72b7b812da5de3e49ffb0930a3bea9b8d06e6fda7e30285c51b0d8a",
+  "files": [
+    {
+      "path": "configs/o2_time_reversal_amd_r1.json",
+      "sha256": "2fceb8191eb49e9a9e613f4432a1a8dabbf4c19fe30d407dc14573fceeb73bbb",
+      "bytes": 3525
+    },
+    {
+      "path": "docs/research/o2-time-reversal-20261206/MAIN_COMPARISON_20261206.json",
+      "sha256": "6ff1838314ff760d4b209bdeba11297a39c1cd00676881a26f7022b4234b8951",
+      "bytes": 8049
+    },
+    {
+      "path": "environment/STATUS.json",
+      "sha256": "f961444d7c35735370a002a6d2ae6b7b90d6807ccab52beae92f4ac59cfa6c5d",
+      "bytes": 9475
+    },
+    {
+      "path": "provenance/operator/SOURCE.json",
+      "sha256": "cbedb8b5905cbb26b4b568831b5b4ff208af3e7ae31017e7a9a16fde7b75cd16",
+      "bytes": 1691
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "ea9d28177b3c0900a2598ccc97ddab8d5351d45ebdd839ce6bf78debaa13cbed",
+      "bytes": 559
+    },
+    {
+      "path": "scripts/run_o2_time_reversal_amd.py",
+      "sha256": "ebef87332537a2cd112b63d603e58bba75a708ded0a00fe44fcf3c32eba037b7",
+      "bytes": 6286
+    },
+    {
+      "path": "slurm/o2_time_reversal_amd.sbatch",
+      "sha256": "3ba4e1fd71b2a203756bb51c45ffc7aaeb98beb9ceeb4f3d43419976ca314499",
+      "bytes": 1080
+    },
+    {
+      "path": "src/ictc_o2_hamiltonian/__init__.py",
+      "sha256": "40aa35365a09579df74916340948e11fa21e7f441ee04bef8785e8e6ce3a2d6e",
+      "bytes": 86
+    },
+    {
+      "path": "src/ictc_o2_hamiltonian/operators/o2_time_reversal.py",
+      "sha256": "9a43e23865faf1362538349ef220bd48ea66a27e23685739e8b1d1f7a747e4e0",
+      "bytes": 4099
+    },
+    {
+      "path": "src/ictc_o2_hamiltonian/operators/o2_time_reversal_cpu.py",
+      "sha256": "0761e7c3325d578567a3527fc2e1755fb711e68e69f3e307987c77aa134b4655",
+      "bytes": 1876
+    },
+    {
+      "path": "tests/test_o2_time_reversal.py",
+      "sha256": "177a01d30ffa5ea225dcc30a543fee72296097db59e1f4f2e51c470a08acb62b",
+      "bytes": 20805
+    },
+    {
+      "path": "third_party/ictc-o2-hp/CHANGELOG.md",
+      "sha256": "8fb4215129786396061b3f9a96d4544f3391f4612a4aaf193a45f62da40c2743",
+      "bytes": 3377
+    },
+    {
+      "path": "third_party/ictc-o2-hp/COMMERCIAL_LICENSE.md",
+      "sha256": "1e8b0e8c9c5bbdbb28492d4ede947e84a32f50e5e22085057f2adab292f2b41e",
+      "bytes": 1790
+    },
+    {
+      "path": "third_party/ictc-o2-hp/LICENSE",
+      "sha256": "ffcca38841adb694b6f380647e15f17c446a4d1656fed51a1e2041d064c94cc8",
+      "bytes": 4563
+    },
+    {
+      "path": "third_party/ictc-o2-hp/LICENSE_SCOPE.md",
+      "sha256": "2f5ddfd5bbffccf0bbe22f3423d1850579471f6d9a9ce771eb7339ab3765a67f",
+      "bytes": 2873
+    },
+    {
+      "path": "third_party/ictc-o2-hp/MANIFEST.in",
+      "sha256": "1778013216e3bcb0c2aa0a57c0696768ca1c606bb379567e2a7bfe47f2b9dc2e",
+      "bytes": 328
+    },
+    {
+      "path": "third_party/ictc-o2-hp/NOTICE",
+      "sha256": "5939a13b1fb42cfe763f0da8e716f71d5385fc6e36cffb344d1eafdb5b8cd3ef",
+      "bytes": 1431
+    },
+    {
+      "path": "third_party/ictc-o2-hp/README.md",
+      "sha256": "2bc08eb689f25eada81c5902955da3dd4420716238b7e67dd94e905629b73a09",
+      "bytes": 5691
+    },
+    {
+      "path": "third_party/ictc-o2-hp/TIME_REVERSAL_SOURCE.json",
+      "sha256": "cf20f695e5a0834107089c9bed54af5213495123f1cb2820ca0f24b6b2cd8064",
+      "bytes": 1041
+    },
+    {
+      "path": "third_party/ictc-o2-hp/pyproject.toml",
+      "sha256": "ee0fd591915c0bd59aa21d9ea35cb91197c3a83259ef2e073440a1ba0df8ed3c",
+      "bytes": 603
+    },
+    {
+      "path": "third_party/ictc-o2-hp/src/ictc_o2_hp/__init__.py",
+      "sha256": "839e90da6f1db028e479cc178e99566a774bec6f95a8824990f7606e543d4cb3",
+      "bytes": 1261
+    },
+    {
+      "path": "third_party/ictc-o2-hp/src/ictc_o2_hp/api.py",
+      "sha256": "d87ae0f2c5bda30286277ec1beb139ff834fa8eb7e7f8592b44582d3837da002",
+      "bytes": 2046
+    },
+    {
+      "path": "third_party/ictc-o2-hp/src/ictc_o2_hp/fast_o2.py",
+      "sha256": "978c334379575fdd64a318c4b037dbf977b78678c667ab28d4f000cbf3f8ab31",
+      "bytes": 11618
+    },
+    {
+      "path": "third_party/ictc-o2-hp/src/ictc_o2_hp/native_o2.py",
+      "sha256": "127b963665494e8ef575abe0d628efc33796c29e327f6b2ab36db28f4b93535c",
+      "bytes": 10261
+    },
+    {
+      "path": "third_party/ictc-o2-hp/src/ictc_o2_hp/o2_math.py",
+      "sha256": "8245c7ec426280d3ddf7039014f85b2d9a686147294677b0b6174737b5431dd2",
+      "bytes": 12844
+    },
+    {
+      "path": "third_party/ictc-o2-hp/src/ictc_o2_hp/o2_time_reversal_cpu.py",
+      "sha256": "0761e7c3325d578567a3527fc2e1755fb711e68e69f3e307987c77aa134b4655",
+      "bytes": 1876
+    },
+    {
+      "path": "third_party/ictc-o2-hp/src/ictc_o2_hp/radial_streamed.py",
+      "sha256": "d1e98d9fb653fd35effa9241d3698b7ef62aaa0955204e915405845fab197778",
+      "bytes": 10690
+    },
+    {
+      "path": "third_party/ictc-o2-hp/src/ictc_o2_hp/radial_uvu.py",
+      "sha256": "fc399b66c1c2823790b502d7f4ae17ab88d7c92362d1e0d3e73b60560d23b77b",
+      "bytes": 3753
+    },
+    {
+      "path": "third_party/ictc-o2-hp/src/ictc_o2_hp/reference.py",
+      "sha256": "48adf9e974036fd7c0fcf19f5658bae0bfc40f55a97ad51ab267e5e6f9db99f7",
+      "bytes": 707
+    },
+    {
+      "path": "third_party/ictc-o2-hp/src/ictc_o2_hp/runtime_weight.py",
+      "sha256": "27264226eedf441a61ebfed8e669d7254f6f083a12ee3e443eaa6382552a1409",
+      "bytes": 4015
+    },
+    {
+      "path": "third_party/ictc-o2-hp/src/ictc_o2_hp/time_reversal.py",
+      "sha256": "9a43e23865faf1362538349ef220bd48ea66a27e23685739e8b1d1f7a747e4e0",
+      "bytes": 4099
+    },
+    {
+      "path": "third_party/ictc-o2-hp/src/ictc_o2_hp/triton_o2.py",
+      "sha256": "faf3f946005caf2354c67672835e2860bfafc0264ae1bdb70abce2fcb7266435",
+      "bytes": 52776
+    },
+    {
+      "path": "third_party/ictc-o2-hp/src/ictc_o2_hp/uvu_fused.py",
+      "sha256": "124d1bf5b2aa31d41e3a5cd02e4e7e2317980424fefd7419ab2513b270f16cb8",
+      "bytes": 7465
+    },
+    {
+      "path": "third_party/ictc-o2-hp/src/ictc_o2_hp/uvu_o2.py",
+      "sha256": "ae7d36d64a0a5c3d750889e09e9e07be7f9d78002a905c373bccf9387517a9be",
+      "bytes": 11486
+    },
+    {
+      "path": "third_party/ictc-o2-hp/src/ictc_o2_hp/uvu_single.py",
+      "sha256": "fb4ba729ff7dd4a67e50d4e7f482ab59b45841773ed538108da1a55ba9091165",
+      "bytes": 12069
+    },
+    {
+      "path": "third_party/ictc-o2-hp/src/ictc_o2_hp/uvu_triton.py",
+      "sha256": "17d35ecf415c32dfe0b031fef323771636aec22e3b95efbe200226950b2704d9",
+      "bytes": 23603
+    }
+  ]
+}

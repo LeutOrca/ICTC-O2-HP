@@ -1,0 +1,22 @@
+{
+  "slurm_job_id": "127967",
+  "partition": "CPU-AMD",
+  "hostname": "XHPC-9654-02",
+  "cpu_models": [
+    "AMD Eng Sample: 100-000000894-04"
+  ],
+  "python": "3.11.15 | packaged by conda-forge | (main, Jun 11 2026, 03:34:02) [GCC 14.3.0]",
+  "interpreter": "/public/home/sps-xia/bjxiao/miniconda3/envs/o2h/bin/python",
+  "torch": "2.7.1+cu128",
+  "pytest": "8.4.2",
+  "torch_threads": 4,
+  "cuda_visible_devices": "",
+  "dont_write_bytecode": true,
+  "cuda_initialized_before": false,
+  "operator_package": "/public/home/sps-xia/bjxiao/o2-hamiltonian/runs/o2-time-reversal-main-public-api-20261206-r5/snapshot/third_party/ictc-o2-hp/src/ictc_o2_hp/__init__.py",
+  "adapter": "/public/home/sps-xia/bjxiao/o2-hamiltonian/runs/o2-time-reversal-main-public-api-20261206-r5/snapshot/third_party/ictc-o2-hp/src/ictc_o2_hp/time_reversal.py",
+  "source_seal": "8c11f8a1f72b7b812da5de3e49ffb0930a3bea9b8d06e6fda7e30285c51b0d8a",
+  "stage": "qualification",
+  "candidate_backend": "main public time-reversal API; FP32 balanced CPU shared-weight reduction",
+  "gpu_execution": false
+}

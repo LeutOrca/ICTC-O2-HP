@@ -1,0 +1,1535 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "stage": "qualification",
+  "source_seal": "8c11f8a1f72b7b812da5de3e49ffb0930a3bea9b8d06e6fda7e30285c51b0d8a",
+  "environment": {
+    "slurm_job_id": "127967",
+    "partition": "CPU-AMD",
+    "hostname": "XHPC-9654-02",
+    "cpu_models": [
+      "AMD Eng Sample: 100-000000894-04"
+    ],
+    "python": "3.11.15 | packaged by conda-forge | (main, Jun 11 2026, 03:34:02) [GCC 14.3.0]",
+    "interpreter": "/public/home/sps-xia/bjxiao/miniconda3/envs/o2h/bin/python",
+    "torch": "2.7.1+cu128",
+    "pytest": "8.4.2",
+    "torch_threads": 4,
+    "cuda_visible_devices": "",
+    "dont_write_bytecode": true,
+    "cuda_initialized_before": false,
+    "operator_package": "/public/home/sps-xia/bjxiao/o2-hamiltonian/runs/o2-time-reversal-main-public-api-20261206-r5/snapshot/third_party/ictc-o2-hp/src/ictc_o2_hp/__init__.py",
+    "adapter": "/public/home/sps-xia/bjxiao/o2-hamiltonian/runs/o2-time-reversal-main-public-api-20261206-r5/snapshot/third_party/ictc-o2-hp/src/ictc_o2_hp/time_reversal.py",
+    "source_seal": "8c11f8a1f72b7b812da5de3e49ffb0930a3bea9b8d06e6fda7e30285c51b0d8a",
+    "stage": "qualification",
+    "candidate_backend": "main public time-reversal API; FP32 balanced CPU shared-weight reduction",
+    "gpu_execution": false
+  },
+  "pytest_exit_code": 0,
+  "tests_total": 354,
+  "tests_passed": 354,
+  "failed_or_skipped": [],
+  "numerical_checks": 35044,
+  "numerical_failures": 0,
+  "groups": {
+    "forward": {
+      "checks": 720,
+      "max_abs": 2.2351741790771484e-08,
+      "max_relative_l2": 1.0730233920759024e-07,
+      "failures": 0
+    },
+    "vjp": {
+      "checks": 2880,
+      "max_abs": 1.3671485916688653e-05,
+      "max_relative_l2": 0.0004634742646831101,
+      "failures": 0
+    },
+    "reference32_vs64": {
+      "checks": 1440,
+      "max_abs": 1.3110829726770135e-05,
+      "max_relative_l2": 0.0004634742646831101,
+      "failures": 0
+    },
+    "equivariance": {
+      "checks": 1080,
+      "max_abs": 2.9802322387695312e-08,
+      "max_relative_l2": 1.6999039777779966e-07,
+      "failures": 0
+    },
+    "time": {
+      "checks": 1800,
+      "max_abs": 0.0,
+      "max_relative_l2": 0.0,
+      "failures": 0
+    },
+    "adam": {
+      "checks": 25272,
+      "max_abs": 5.364418029785156e-07,
+      "max_relative_l2": 1.3165209799625778e-06,
+      "failures": 0
+    },
+    "cg": {
+      "checks": 1736,
+      "max_abs": 0.0,
+      "max_relative_l2": 0.0,
+      "failures": 0
+    },
+    "generator": {
+      "checks": 56,
+      "max_abs": 0.0,
+      "max_relative_l2": 0.0,
+      "failures": 0
+    },
+    "square": {
+      "checks": 4,
+      "max_abs": 0.0,
+      "max_relative_l2": 0.0,
+      "failures": 0
+    },
+    "norm": {
+      "checks": 4,
+      "max_abs": 0.0,
+      "max_relative_l2": 0.0,
+      "failures": 0
+    },
+    "coupling": {
+      "checks": 16,
+      "max_abs": 0.0,
+      "max_relative_l2": 0.0,
+      "failures": 0
+    },
+    "checkpoint": {
+      "checks": 4,
+      "max_abs": 0.0,
+      "max_relative_l2": 0.0,
+      "failures": 0
+    },
+    "edge-boundary": {
+      "checks": 32,
+      "max_abs": 4.190951585769653e-09,
+      "max_relative_l2": 9.992168832797014e-08,
+      "failures": 0
+    }
+  },
+  "cuda_initialized_after": false,
+  "elapsed_seconds": 1505.1753629511222,
+  "cases": [
+    {
+      "name": "test_generator[1]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_generator[-1]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_cg_and_generator_commutation[canonical-0]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_cg_and_generator_commutation[canonical-1]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_cg_and_generator_commutation[canonical-2]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_cg_and_generator_commutation[canonical-3]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_cg_and_generator_commutation[canonical-4]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_cg_and_generator_commutation[canonical-5]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_cg_and_generator_commutation[canonical-6]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_cg_and_generator_commutation[full-0]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_cg_and_generator_commutation[full-1]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_cg_and_generator_commutation[full-2]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_cg_and_generator_commutation[full-3]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_cg_and_generator_commutation[full-4]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_cg_and_generator_commutation[full-5]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_cg_and_generator_commutation[full-6]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case0-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case0-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case0-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case1-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case1-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case1-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case2-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case2-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case2-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case3-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case3-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case3-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case4-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case4-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case4-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case5-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case5-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case5-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case6-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case6-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case6-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case7-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case7-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case7-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case8-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case8-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case8-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case9-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case9-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case9-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case10-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case10-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case10-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case11-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case11-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case11-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case12-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case12-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case12-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case13-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case13-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case13-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case14-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case14-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case14-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case15-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case15-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case15-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case16-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case16-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case16-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case17-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case17-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case17-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case18-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case18-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case18-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case19-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case19-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case19-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case20-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case20-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case20-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case21-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case21-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case21-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case22-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case22-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case22-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case23-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case23-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case23-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case24-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case24-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case24-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case25-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case25-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case25-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case26-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case26-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case26-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case27-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case27-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case27-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case28-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case28-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case28-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case29-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case29-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case29-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case30-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case30-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case30-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case31-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case31-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case31-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case32-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case32-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case32-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case33-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case33-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case33-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case34-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case34-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case34-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case35-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case35-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case35-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case36-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case36-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case36-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case37-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case37-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case37-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case38-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case38-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case38-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case39-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case39-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case39-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case40-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case40-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case40-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case41-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case41-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case41-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case42-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case42-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case42-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case43-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case43-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case43-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case44-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case44-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case44-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case45-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case45-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case45-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case46-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case46-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case46-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case47-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case47-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case47-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case48-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case48-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case48-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case49-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case49-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case49-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case50-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case50-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case50-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case51-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case51-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case51-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case52-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case52-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case52-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case53-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case53-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case53-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case54-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case54-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case54-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case55-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case55-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case55-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case56-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case56-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case56-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case57-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case57-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case57-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case58-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case58-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case58-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case59-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case59-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_forward_equivariance_and_all_vjps[case59-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case0-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case0-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case0-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case1-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case1-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case1-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case2-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case2-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case2-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case3-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case3-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case3-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case4-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case4-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case4-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case5-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case5-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case5-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case6-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case6-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case6-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case7-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case7-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case7-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case8-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case8-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case8-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case9-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case9-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case9-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case10-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case10-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case10-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case11-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case11-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case11-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case12-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case12-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case12-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case13-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case13-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case13-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case14-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case14-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case14-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case15-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case15-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case15-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case16-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case16-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case16-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case17-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case17-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case17-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case18-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case18-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case18-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case19-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case19-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case19-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case20-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case20-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case20-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case21-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case21-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case21-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case22-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case22-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case22-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case23-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case23-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case23-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case24-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case24-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case24-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case25-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case25-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case25-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case26-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case26-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case26-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case27-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case27-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case27-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case28-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case28-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case28-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case29-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case29-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case29-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case30-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case30-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case30-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case31-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case31-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case31-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case32-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case32-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case32-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case33-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case33-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case33-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case34-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case34-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case34-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case35-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case35-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case35-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case36-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case36-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case36-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case37-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case37-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case37-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case38-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case38-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case38-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case39-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case39-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case39-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case40-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case40-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case40-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case41-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case41-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case41-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case42-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case42-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case42-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case43-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case43-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case43-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case44-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case44-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case44-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case45-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case45-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case45-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case46-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case46-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case46-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case47-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case47-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case47-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case48-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case48-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case48-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case49-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case49-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case49-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case50-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case50-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case50-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case51-20261003]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case51-20261004]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_continuous_three_step_adamw[case51-20261206]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_coupling_negative_controls_and_checkpoint[canonical]",
+      "status": "PASS"
+    },
+    {
+      "name": "test_coupling_negative_controls_and_checkpoint[full]",
+      "status": "PASS"
+    }
+  ],
+  "qualification_scope": "CPU integer real flat adapter; GPU/Triton, higher derivatives and full networks are untested"
+}

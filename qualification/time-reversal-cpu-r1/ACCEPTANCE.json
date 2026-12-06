@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "status": "CPU_QUALIFIED_PAPER_BUILT",
+  "recorded_utc": "2026-12-06T12:41:24.984709+00:00",
+  "parent_repository": "https://github.com/Parity-LRX/ICTC-O2-HP",
+  "parent_main": "96815838f470652dce3d0e9d5cf7fe2978e949ca",
+  "branch": "codex/integer-time-reversal",
+  "candidate_version": "0.1.6.dev1",
+  "qualified_source_seal": "8c11f8a1f72b7b812da5de3e49ffb0930a3bea9b8d06e6fda7e30285c51b0d8a",
+  "runtime_files_match_qualified_snapshot": [
+    {
+      "path": "src/ictc_o2_hp/__init__.py",
+      "sha256": "839e90da6f1db028e479cc178e99566a774bec6f95a8824990f7606e543d4cb3"
+    },
+    {
+      "path": "src/ictc_o2_hp/api.py",
+      "sha256": "d87ae0f2c5bda30286277ec1beb139ff834fa8eb7e7f8592b44582d3837da002"
+    },
+    {
+      "path": "src/ictc_o2_hp/fast_o2.py",
+      "sha256": "978c334379575fdd64a318c4b037dbf977b78678c667ab28d4f000cbf3f8ab31"
+    },
+    {
+      "path": "src/ictc_o2_hp/native_o2.py",
+      "sha256": "127b963665494e8ef575abe0d628efc33796c29e327f6b2ab36db28f4b93535c"
+    },
+    {
+      "path": "src/ictc_o2_hp/o2_math.py",
+      "sha256": "8245c7ec426280d3ddf7039014f85b2d9a686147294677b0b6174737b5431dd2"
+    },
+    {
+      "path": "src/ictc_o2_hp/o2_time_reversal_cpu.py",
+      "sha256": "0761e7c3325d578567a3527fc2e1755fb711e68e69f3e307987c77aa134b4655"
+    },
+    {
+      "path": "src/ictc_o2_hp/radial_streamed.py",
+      "sha256": "d1e98d9fb653fd35effa9241d3698b7ef62aaa0955204e915405845fab197778"
+    },
+    {
+      "path": "src/ictc_o2_hp/radial_uvu.py",
+      "sha256": "fc399b66c1c2823790b502d7f4ae17ab88d7c92362d1e0d3e73b60560d23b77b"
+    },
+    {
+      "path": "src/ictc_o2_hp/reference.py",
+      "sha256": "48adf9e974036fd7c0fcf19f5658bae0bfc40f55a97ad51ab267e5e6f9db99f7"
+    },
+    {
+      "path": "src/ictc_o2_hp/runtime_weight.py",
+      "sha256": "27264226eedf441a61ebfed8e669d7254f6f083a12ee3e443eaa6382552a1409"
+    },
+    {
+      "path": "src/ictc_o2_hp/time_reversal.py",
+      "sha256": "9a43e23865faf1362538349ef220bd48ea66a27e23685739e8b1d1f7a747e4e0"
+    },
+    {
+      "path": "src/ictc_o2_hp/triton_o2.py",
+      "sha256": "faf3f946005caf2354c67672835e2860bfafc0264ae1bdb70abce2fcb7266435"
+    },
+    {
+      "path": "src/ictc_o2_hp/uvu_fused.py",
+      "sha256": "124d1bf5b2aa31d41e3a5cd02e4e7e2317980424fefd7419ab2513b270f16cb8"
+    },
+    {
+      "path": "src/ictc_o2_hp/uvu_o2.py",
+      "sha256": "ae7d36d64a0a5c3d750889e09e9e07be7f9d78002a905c373bccf9387517a9be"
+    },
+    {
+      "path": "src/ictc_o2_hp/uvu_single.py",
+      "sha256": "fb4ba729ff7dd4a67e50d4e7f482ab59b45841773ed538108da1a55ba9091165"
+    },
+    {
+      "path": "src/ictc_o2_hp/uvu_triton.py",
+      "sha256": "17d35ecf415c32dfe0b031fef323771636aec22e3b95efbe200226950b2704d9"
+    }
+  ],
+  "original_spatial_files_unchanged": [
+    "src/ictc_o2_hp/api.py",
+    "src/ictc_o2_hp/fast_o2.py",
+    "src/ictc_o2_hp/native_o2.py",
+    "src/ictc_o2_hp/o2_math.py",
+    "src/ictc_o2_hp/radial_streamed.py",
+    "src/ictc_o2_hp/radial_uvu.py",
+    "src/ictc_o2_hp/reference.py",
+    "src/ictc_o2_hp/runtime_weight.py",
+    "src/ictc_o2_hp/triton_o2.py",
+    "src/ictc_o2_hp/uvu_fused.py",
+    "src/ictc_o2_hp/uvu_o2.py",
+    "src/ictc_o2_hp/uvu_single.py",
+    "src/ictc_o2_hp/uvu_triton.py"
+  ],
+  "public_test_matches_qualified_snapshot": true,
+  "contract_matches_qualified_snapshot": true,
+  "qualification": {
+    "status": "PASS",
+    "source_seal": "8c11f8a1f72b7b812da5de3e49ffb0930a3bea9b8d06e6fda7e30285c51b0d8a",
+    "tests_total": 354,
+    "tests_passed": 354,
+    "numerical_checks": 35044,
+    "numerical_failures": 0,
+    "failed_or_skipped": [],
+    "cuda_initialized_after": false,
+    "groups": {
+      "forward": {
+        "checks": 720,
+        "max_abs": 2.2351741790771484e-08,
+        "max_relative_l2": 1.0730233920759024e-07,
+        "failures": 0
+      },
+      "vjp": {
+        "checks": 2880,
+        "max_abs": 1.3671485916688653e-05,
+        "max_relative_l2": 0.0004634742646831101,
+        "failures": 0
+      },
+      "reference32_vs64": {
+        "checks": 1440,
+        "max_abs": 1.3110829726770135e-05,
+        "max_relative_l2": 0.0004634742646831101,
+        "failures": 0
+      },
+      "equivariance": {
+        "checks": 1080,
+        "max_abs": 2.9802322387695312e-08,
+        "max_relative_l2": 1.6999039777779966e-07,
+        "failures": 0
+      },
+      "time": {
+        "checks": 1800,
+        "max_abs": 0.0,
+        "max_relative_l2": 0.0,
+        "failures": 0
+      },
+      "adam": {
+        "checks": 25272,
+        "max_abs": 5.364418029785156e-07,
+        "max_relative_l2": 1.3165209799625778e-06,
+        "failures": 0
+      },
+      "cg": {
+        "checks": 1736,
+        "max_abs": 0.0,
+        "max_relative_l2": 0.0,
+        "failures": 0
+      },
+      "generator": {
+        "checks": 56,
+        "max_abs": 0.0,
+        "max_relative_l2": 0.0,
+        "failures": 0
+      },
+      "square": {
+        "checks": 4,
+        "max_abs": 0.0,
+        "max_relative_l2": 0.0,
+        "failures": 0
+      },
+      "norm": {
+        "checks": 4,
+        "max_abs": 0.0,
+        "max_relative_l2": 0.0,
+        "failures": 0
+      },
+      "coupling": {
+        "checks": 16,
+        "max_abs": 0.0,
+        "max_relative_l2": 0.0,
+        "failures": 0
+      },
+      "checkpoint": {
+        "checks": 4,
+        "max_abs": 0.0,
+        "max_relative_l2": 0.0,
+        "failures": 0
+      },
+      "edge-boundary": {
+        "checks": 32,
+        "max_abs": 4.190951585769653e-09,
+        "max_relative_l2": 9.992168832797014e-08,
+        "failures": 0
+      }
+    },
+    "job_id": "127967",
+    "partition": "CPU-AMD",
+    "forward_vjp_cases": 180,
+    "continuous_three_step_adamw_trajectories": 156,
+    "candidate_adamw_updates": 468,
+    "fp32_atol": 1e-05,
+    "fp32_rtol": 0.0001,
+    "relative_l2_is_acceptance_gate": false
+  },
+  "paper_job_id": "127971",
+  "paper_status": "PASS",
+  "independent_arxiv_package_compile": "PASS",
+  "pages": 23,
+  "bibliography_entries": 13,
+  "qualified_scope": "integer real flat component-normalized uuu, canonical/full CPU",
+  "not_qualified": [
+    "GPU/Triton",
+    "tuple/component-major/uvu",
+    "higher derivatives",
+    "half-integer spinors",
+    "SOC Hamiltonian",
+    "full networks",
+    "material accuracy",
+    "performance or capacity"
+  ],
+  "gpu_used": false,
+  "git_committed": false,
+  "github_pushed": false,
+  "arxiv_submitted": false,
+  "old_failures_retained": true,
+  "frozen_third_party_modified": false,
+  "shared_environment_modified": false,
+  "baseline_manuscript_unchanged": true
+}

@@ -1,0 +1,5 @@
+JobID|JobName|Partition|State|ExitCode|Elapsed|AllocCPUS|ReqMem|NodeList|ReqTRES|AllocTRES|MaxRSS|Start|End
+127996|o2-tr-review-fixes|CPU-AMD|COMPLETED|0:0|00:28:43|16|64G|XHPC-9654-02|billing=8,cpu=8,mem=64G,node=1|billing=16,cpu=16,mem=64G,node=1||2026-12-06T20:57:39|2026-12-06T21:26:22
+127996.batch|batch||COMPLETED|0:0|00:28:43|16||XHPC-9654-02||cpu=16,mem=64G,node=1|46853676K|2026-12-06T20:57:39|2026-12-06T21:26:22
+128087|o2-tr-package-check|CPU-AMD|COMPLETED|0:0|00:00:21|4|8G|XHPC-7B13-03|billing=4,cpu=4,mem=8G,node=1|billing=4,cpu=4,mem=8G,node=1||2026-12-06T21:27:01|2026-12-06T21:27:22
+128087.batch|batch||COMPLETED|0:0|00:00:21|4||XHPC-7B13-03||cpu=4,mem=8G,node=1||2026-12-06T21:27:01|2026-12-06T21:27:22

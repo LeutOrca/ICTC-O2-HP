@@ -1,0 +1,7 @@
+{
+  "previous_checks": 35044,
+  "current_checks": 35044,
+  "same_check_keys": true,
+  "changed_scalar_receipts": 0,
+  "note": "Scalar receipts only; this is not a bitwise comparison of every numerical array."
+}

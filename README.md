@@ -28,6 +28,12 @@ The source project and Git repository are separate from the O(3) HP project and
 the paper. It has no dependency on EquivariantX, MACE-ICTC HP, CHORUS or the paper
 repository. Runtime import uses package-relative paths.
 
+Development version **0.1.6.dev1** also provides integer real time-reversal
+grading through `TimeReversal`, `coupled_time_parity` and
+`TimeParityTensorProduct`. The added qualification covers the CPU flat/uuu
+path and first-order `torch.func.vjp/grad`; it does not qualify GPU execution.
+See [time-reversal API and current CPU evidence](TIME_REVERSAL.md).
+
 ## Install and use
 
 On the qualified Linux GPU runtime, install `.[hp]`. Builds and numerical work

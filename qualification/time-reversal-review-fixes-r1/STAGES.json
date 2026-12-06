@@ -1,0 +1,32 @@
+[
+  {
+    "stage": "before-collection",
+    "returncode": 2,
+    "expected_returncode": 2,
+    "elapsed_seconds": 0.5725952880457044
+  },
+  {
+    "stage": "before-func",
+    "returncode": 0,
+    "expected_returncode": 0,
+    "elapsed_seconds": 1.9291396019980311
+  },
+  {
+    "stage": "portable-collection",
+    "returncode": 0,
+    "expected_returncode": 0,
+    "elapsed_seconds": 1.7514019683003426
+  },
+  {
+    "stage": "portable-tests",
+    "returncode": 0,
+    "expected_returncode": 0,
+    "elapsed_seconds": 3.895701586268842
+  },
+  {
+    "stage": "qualification",
+    "returncode": 0,
+    "expected_returncode": 0,
+    "elapsed_seconds": 1712.7449303781614
+  }
+]
