@@ -73,6 +73,8 @@ class TimeParityTensorProduct(nn.Module):
         values = (*left, *right)
         if any(x.device != values[0].device or x.dtype != values[0].dtype for x in values):
             raise ValueError("all time-sector inputs must have the same device and dtype")
+        if left[0].shape != right[0].shape:
+            raise ValueError("left and right time-sector inputs must have the same shape")
         if values[0].device.type == "cpu" and values[0].ndim == 2 and values[0].shape[0] > 128:
             from .o2_time_reversal_cpu import balanced_cpu_forward
             return balanced_cpu_forward(self, left, right)

@@ -27,6 +27,42 @@ def test_invalid_time_parity(tau):
         TimeReversal(tau)
 
 
+@pytest.mark.parametrize("left_batch,right_batch", (
+    ((256,), (384,)),
+    ((384,), (256,)),
+    ((255,), (256,)),
+    ((256,), (255,)),
+    ((127,), (128,)),
+    ((128,), (129,)),
+    ((129,), (128,)),
+    ((2, 3), (2, 4)),
+))
+def test_mismatched_batch_shapes_fail_before_spatial_forward(left_batch, right_batch):
+    pytest.importorskip("triton")
+    from ictc_o2_hp import TensorProduct
+
+    model = TimeParityTensorProduct(lambda: TensorProduct(1, 1, parity="canonical")).float()
+    width = model.products["pp"].representation_dimension
+    left = tuple(torch.zeros(*left_batch, width) for _ in range(2))
+    right = tuple(torch.zeros(*right_batch, width) for _ in range(2))
+    calls = {key: 0 for key in model.products}
+
+    def count_calls(key):
+        def record(module, arguments):
+            calls[key] += 1
+        return record
+
+    handles = [product.register_forward_pre_hook(count_calls(key))
+               for key, product in model.products.items()]
+    try:
+        with pytest.raises(ValueError, match="left and right time-sector inputs must have the same shape"):
+            model(left, right)
+    finally:
+        for handle in handles:
+            handle.remove()
+    assert all(count == 0 for count in calls.values()), calls
+
+
 @pytest.mark.parametrize("rows", (128, 129))
 @pytest.mark.parametrize("parity", ("canonical", "full"))
 @pytest.mark.parametrize("transform", ("vjp", "grad"))
